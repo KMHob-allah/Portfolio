@@ -378,6 +378,37 @@ html[dir="rtl"] .nav-shell {
   display: inline-flex;
 }
 
+.menu-toggle {
+  width: 34px;
+  padding: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hamburger-line {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+/* Transform hamburger into X */
+.menu-toggle[aria-expanded="true"] .hamburger-line:first-child {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] .hamburger-line:last-child {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
 .mobile-drawer {
   max-width: 1080px;
   margin: 8px auto 0;

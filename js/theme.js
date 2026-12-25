@@ -22,13 +22,21 @@
     writeStorage(Portfolio.STORAGE_THEME, next);
 
     const lang = htmlEl.getAttribute("lang") === "ar" ? "ar" : "en";
-    const themeLabel = document.getElementById("theme-label");
+    const themeIcon = document.getElementById("theme-icon");
+    const themeBtn = document.getElementById("theme-toggle");
 
-    if (themeLabel) {
-      themeLabel.textContent =
+    if (themeIcon) {
+      themeIcon.textContent = next === "dark" ? "☀" : "☾";
+    }
+
+    if (themeBtn) {
+      const label =
         next === "dark"
           ? Portfolio.translations[lang].theme_to_light
           : Portfolio.translations[lang].theme_to_dark;
+
+      themeBtn.setAttribute("aria-label", label);
+      themeBtn.setAttribute("title", label);
     }
   }
 

@@ -38,6 +38,29 @@
     document.querySelectorAll(".mobile-link").forEach((link) => {
       link.addEventListener("click", closeDrawer);
     });
+
+    // Close drawer when clicking outside
+    document.addEventListener("click", (event) => {
+      const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+
+      if (
+        isOpen &&
+        !drawer.contains(event.target) &&
+        !menuBtn.contains(event.target)
+      ) {
+        closeDrawer();
+      }
+    });
+
+    // Close drawer when switching to desktop layout
+    window.addEventListener("resize", () => {
+      if (
+        window.innerWidth >= 1024 &&
+        menuBtn.getAttribute("aria-expanded") === "true"
+      ) {
+        closeDrawer();
+      }
+    });
   }
 
   Portfolio.initNavigation = initNavigation;
