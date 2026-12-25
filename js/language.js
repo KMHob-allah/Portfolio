@@ -33,19 +33,11 @@
     }
 
     const langLabel = document.getElementById("lang-label");
-    const themeLabel = document.getElementById("theme-label");
 
     if (langLabel) {
       langLabel.textContent = dict.lang_switch;
     }
-
-    if (themeLabel) {
-      const currentTheme = htmlEl.getAttribute("data-theme") || "dark";
-
-      themeLabel.textContent =
-        currentTheme === "dark" ? dict.theme_to_light : dict.theme_to_dark;
-    }
-
+    Portfolio.applyTheme(htmlEl.getAttribute("data-theme") || "dark");
     document.title =
       next === "ar"
         ? "خالد محمد حب الله | مطور ويب متكامل"

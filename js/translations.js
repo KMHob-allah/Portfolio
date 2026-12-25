@@ -6,6 +6,7 @@ window.Portfolio.STORAGE_LANG = "kmh_portfolio_lang";
 window.Portfolio.translations = {
   en: {
     skip_link: "Skip to main content",
+    sk_desktop: "Desktop Development",
     brand_name: "Khaled Mohamed Hob-allah",
     nav_home: "Home",
     nav_about: "About",
@@ -111,6 +112,7 @@ window.Portfolio.translations = {
   ar: {
     skip_link: "تخطي إلى المحتوى الرئيسي",
     brand_name: "خالد محمد حب الله",
+    sk_desktop: "تطوير تطبيقات سطح المكتب",
     nav_home: "الرئيسية",
     nav_about: "نبذة عني",
     nav_skills: "المهارات",
