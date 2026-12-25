@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Design Tokens & Themes (Gold Primary System)
+   ========================================================================== */
+
+:root {
+  --bg: #070709;
+  --surface: #0e0f13;
+  --surface-elevated: #14161d;
+  --surface-pill: rgba(14, 15, 19, 0.82);
+  --border: rgba(212, 175, 55, 0.16);
+  --border-hover: rgba(243, 210, 122, 0.44);
+  --text: #f5f5f7;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #d4af37;
+  --accent-bright: #f3d27a;
+  --accent-bronze: #9e7b2f;
+  --accent-soft: rgba(212, 175, 55, 0.13);
+  --accent-border: rgba(212, 175, 55, 0.36);
+  --btn-bg: linear-gradient(135deg, #f3d27a 0%, #d4af37 58%, #b38b2d 100%);
+  --btn-text: #090806;
+  --btn-hover: linear-gradient(135deg, #fae29c 0%, #dfb943 60%, #c19735 100%);
+  --radial-1: rgba(212, 175, 55, 0.22);
+  --radial-2: rgba(158, 123, 47, 0.16);
+  --grid-line: rgba(212, 175, 55, 0.045);
+  --geo-stroke: rgba(212, 175, 55, 0.26);
+  --geo-stroke-soft: rgba(243, 210, 122, 0.14);
+  --shadow-card: 0 18px 42px -24px rgba(0, 0, 0, 0.85);
+  --shadow-lift:
+    0 28px 60px -22px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(212, 175, 55, 0.16);
+  --spotlight-color: rgba(243, 210, 122, 0.15);
+  --spotlight-secondary: rgba(212, 175, 55, 0.08);
+  --font-heading:
+    "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  --radius-card: 18px;
+  --radius-pill: 9999px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+  --bg: #faf8f3;
+  --surface: #ffffff;
+  --surface-elevated: #f2ede2;
+  --surface-pill: rgba(255, 255, 255, 0.88);
+  --border: rgba(184, 138, 30, 0.2);
+  --border-hover: rgba(184, 138, 30, 0.48);
+  --text: #141311;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --accent: #b88a1e;
+  --accent-bright: #d4af37;
+  --accent-bronze: #8a6412;
+  --accent-soft: rgba(184, 138, 30, 0.11);
+  --accent-border: rgba(184, 138, 30, 0.32);
+  --btn-bg: linear-gradient(135deg, #cfa332 0%, #b88a1e 100%);
+  --btn-text: #ffffff;
+  --btn-hover: linear-gradient(135deg, #dcb242 0%, #9f7514 100%);
+  --radial-1: rgba(184, 138, 30, 0.16);
+  --radial-2: rgba(212, 175, 55, 0.12);
+  --grid-line: rgba(184, 138, 30, 0.06);
+  --geo-stroke: rgba(184, 138, 30, 0.28);
+  --geo-stroke-soft: rgba(184, 138, 30, 0.14);
+  --shadow-card: 0 16px 36px -22px rgba(20, 19, 17, 0.16);
+  --shadow-lift:
+    0 24px 52px -20px rgba(20, 19, 17, 0.22), 0 0 0 1px rgba(184, 138, 30, 0.18);
+  --spotlight-color: rgba(184, 138, 30, 0.12);
+  --spotlight-secondary: rgba(212, 175, 55, 0.06);
+}
+
+html[lang="ar"] {
+  --font-heading: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", "Inter", system-ui, sans-serif;
+}

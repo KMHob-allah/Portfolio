@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Responsive Layout
+   ========================================================================== */
+
+/* Small Tablets and Larger Phones */
+
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 32px;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablets */
+
+@media (min-width: 768px) {
+  .section-block {
+    padding-block: 104px;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .project-card {
+    padding: 38px;
+  }
+
+  .edu-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Desktop Navigation */
+
+@media (min-width: 860px) {
+  .about-grid {
+    grid-template-columns: 1.35fr 0.9fr;
+    gap: 40px;
+  }
+}
+
+@media (min-width: 900px) {
+  .nav-links {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  .project-layout {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 38px;
+  }
+}
+
+/* Large Screens */
+
+@media (min-width: 960px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scroll-progress,
+  .ambient-orb,
+  .status-dot::after,
+  .hero-enter,
+  .geo-ring::before,
+  .geo-ring::after,
+  .geo-diamond,
+  .geo-orbit,
+  .geo-polygon,
+  .geo-shard,
+  .geo-frame-spinner,
+  .geo-frame-spinner span {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .scroll-progress,
+  .geo-stage {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .card::before {
+    display: none;
+  }
+}

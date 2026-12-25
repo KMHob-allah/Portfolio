@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Scroll Progress Bar, Ambient Fields & Animated Geometric Shapes
+   ========================================================================== */
+
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 80;
+  background: linear-gradient(
+    90deg,
+    var(--accent-bronze),
+    var(--accent),
+    var(--accent-bright)
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+html[dir="rtl"] .scroll-progress {
+  transform-origin: right center;
+}
+
+.ambient-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  will-change: transform;
+}
+
+.ambient-orb--gold {
+  width: 520px;
+  height: 520px;
+  top: -130px;
+  inset-inline-start: -100px;
+  background: radial-gradient(circle, var(--radial-1) 0%, transparent 72%);
+  animation: orbDriftA 16s ease-in-out infinite alternate;
+}
+
+.ambient-orb--bronze {
+  width: 460px;
+  height: 460px;
+  top: 60px;
+  inset-inline-end: -110px;
+  background: radial-gradient(circle, var(--radial-2) 0%, transparent 72%);
+  animation: orbDriftB 21s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(46px, 34px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-42px, 38px, 0) scale(1.07);
+  }
+}
+
+/* Geometric Motion Layer */
+
+.geo-stage {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+  --px: 0px;
+  --py: 0px;
+  --sy: 0px;
+}
+
+.geo-shape {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.geo-ring {
+  width: 420px;
+  height: 420px;
+  top: 9%;
+  inset-inline-end: -110px;
+  border-radius: 50%;
+  border: 1px dashed var(--geo-stroke);
+  transform: translate3d(
+    calc(var(--px) * -0.45),
+    calc(var(--py) * -0.45 + var(--sy) * -0.08),
+    0
+  );
+}
+
+.geo-ring::before {
+  content: "";
+  position: absolute;
+  inset: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--geo-stroke-soft);
+  animation: geoSpinCW 38s linear infinite;
+}
+
+.geo-ring::after {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border-top: 1.5px solid var(--accent);
+  border-right: 1.5px solid transparent;
+  opacity: 0.55;
+  animation: geoSpinCCW 26s linear infinite;
+}
+
+.geo-diamond {
+  width: 88px;
+  height: 88px;
+  top: 22%;
+  inset-inline-start: 6%;
+  border: 1px solid var(--geo-stroke);
+  background: linear-gradient(
+    135deg,
+    rgba(212, 175, 55, 0.08),
+    transparent 70%
+  );
+  transform: translate3d(
+      calc(var(--px) * 0.7),
+      calc(var(--py) * 0.7 + var(--sy) * -0.14),
+      0
+    )
+    rotate(45deg);
+  animation: geoFloatDiamond 11s ease-in-out infinite alternate;
+}
+
+.geo-orbit {
+  width: 240px;
+  height: 240px;
+  bottom: 12%;
+  inset-inline-start: -70px;
+  border-radius: 50%;
+  border: 1px solid var(--geo-stroke-soft);
+  transform: translate3d(
+    calc(var(--px) * 0.35),
+    calc(var(--py) * 0.35 + var(--sy) * -0.06),
+    0
+  );
+  animation: geoSpinCW 48s linear infinite;
+}
+
+.geo-orbit::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.geo-polygon {
+  position: absolute;
+  top: 56%;
+  inset-inline-end: 7%;
+  width: 128px;
+  height: 128px;
+  opacity: 0.72;
+  transform: translate3d(
+    calc(var(--px) * -0.55),
+    calc(var(--py) * -0.55 + var(--sy) * -0.1),
+    0
+  );
+  animation: geoPolygonDrift 16s ease-in-out infinite alternate;
+}
+
+.geo-shard {
+  width: 18px;
+  height: 18px;
+  top: 72%;
+  inset-inline-start: 22%;
+  border: 1px solid var(--accent);
+  opacity: 0.42;
+  transform: translate3d(
+      calc(var(--px) * 0.9),
+      calc(var(--py) * 0.9 + var(--sy) * -0.18),
+      0
+    )
+    rotate(18deg);
+  animation: geoShardPulse 7s ease-in-out infinite alternate;
+}
+
+@keyframes geoSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes geoSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes geoFloatDiamond {
+  0% {
+    margin-top: 0;
+    opacity: 0.55;
+  }
+  100% {
+    margin-top: -22px;
+    opacity: 0.95;
+  }
+}
+
+@keyframes geoPolygonDrift {
+  0% {
+    rotate: 0deg;
+    scale: 0.96;
+  }
+  100% {
+    rotate: 24deg;
+    scale: 1.05;
+  }
+}
+
+@keyframes geoShardPulse {
+  0% {
+    opacity: 0.25;
+    scale: 0.85;
+  }
+  100% {
+    opacity: 0.7;
+    scale: 1.15;
+  }
+}
+
+/* ==========================================================================
+   Navigation Header
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  top: 14px;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  padding-inline: 16px;
+}
+
+.nav-shell {
+  max-width: 1080px;
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-pill);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-card);
+}
+
+html[dir="rtl"] .nav-shell {
+  padding: 8px 18px 8px 12px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition:
+    color 0.2s var(--ease-out),
+    background-color 0.2s var(--ease-out);
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+  color: var(--accent-bright);
+  background: var(--accent-soft);
+}
+
+[data-theme="light"] .nav-link:hover,
+[data-theme="light"] .nav-link[aria-current="page"] {
+  color: var(--accent-bronze);
+  background: var(--accent-soft);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 34px;
+  padding-inline: 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition:
+    border-color 0.2s var(--ease-out),
+    color 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
+}
+
+.icon-btn:hover {
+  border-color: var(--border-hover);
+  color: var(--accent-bright);
+}
+
+[data-theme="light"] .icon-btn:hover {
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: inline-flex;
+}
+
+.mobile-drawer {
+  max-width: 1080px;
+  margin: 8px auto 0;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--surface-pill);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-card);
+  transform-origin: top center;
+  transition:
+    opacity 0.24s var(--ease-out),
+    transform 0.24s var(--ease-out);
+}
+
+.mobile-drawer.is-closed {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  pointer-events: none;
+}
+
+.mobile-drawer.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+.mobile-drawer nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-drawer .nav-link {
+  padding: 10px 14px;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Shared Cards, Pointer Spotlight & Scroll Reveal
+   ========================================================================== */
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transform-style: preserve-3d;
+  transition:
+    border-color 0.28s var(--ease-out),
+    transform 0.32s var(--ease-spring),
+    box-shadow 0.32s var(--ease-spring);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    var(--spotlight-secondary) 42%,
+    transparent 74%
+  );
+  z-index: 0;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-lift);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Scroll Reveal */
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.72s var(--ease-spring),
+    transform 0.72s var(--ease-spring);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}

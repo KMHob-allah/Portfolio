@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Global Base Styles
+   ========================================================================== */
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition:
+    background-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Skip Link */
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.2s var(--ease-out);
+}
+
+html[dir="rtl"] .skip-link {
+  left: auto;
+  right: 16px;
+}
+
+.skip-link:focus {
+  top: 16px;
+}

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khaled Mohamed Hob-allah | Full-Stack Web Developer</title>
+  <meta name="description" content="Personal portfolio of Khaled Mohamed Hob-allah, a Full-Stack Web Developer specializing in C#, ASP.NET Core, SQL Server, React, TypeScript, and clean software architecture." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Khaled Mohamed Hob-allah | Full-Stack Web Developer" />
+  <meta property="og:description" content="Building modern web and desktop applications with C#, ASP.NET Core, SQL Server, and clean software architecture." />
+  <meta property="og:url" content="https://kmhob-allah.github.io/" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Khaled Mohamed Hob-allah | Full-Stack Web Developer" />
+  <meta name="twitter:description" content="Full-Stack Web Developer focused on C#, ASP.NET Core, and maintainable engineering." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050507'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2310b981' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23f4f4f6' font-family='sans-serif' font-weight='700' font-size='26'%3EKH%3C/text%3E%3C/svg%3E" />
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="css/variables.css" />
+<link rel="stylesheet" href="css/reset.css" />
+<link rel="stylesheet" href="css/base.css" />
+<link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/components.css" />
+<link rel="stylesheet" href="css/sections.css" />
+<link rel="stylesheet" href="css/responsive.css" />
+
+</head>
+<body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Animated Geometric Shapes Background Layer -->
+  <div id="geo-stage" class="geo-stage" aria-hidden="true">
+    <div class="geo-shape geo-ring"></div>
+    <div class="geo-shape geo-diamond"></div>
+    <div class="geo-shape geo-orbit"></div>
+    <svg class="geo-shape geo-polygon" viewBox="0 0 120 120" fill="none">
+      <polygon points="60,8 108,36 108,84 60,112 12,84 12,36" stroke="currentColor" stroke-width="1" style="color: var(--geo-stroke);" />
+      <polygon points="60,26 92,44 92,76 60,94 28,76 28,44" stroke="currentColor" stroke-width="1" style="color: var(--geo-stroke-soft);" />
+    </svg>
+    <div class="geo-shape geo-shard"></div>
+  </div>
+
+  <a href="#main-content" class="skip-link" data-i18n="skip_link">Skip to main content</a>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="nav-shell">
+      <a href="#home" class="brand-link">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span data-i18n="brand_name">Khaled Mohamed Hob-allah</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <span id="nav-indicator" class="nav-indicator" aria-hidden="true"></span>
+        <a href="#home" class="nav-link" data-i18n="nav_home">Home</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+        <a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a>
+        <a href="#services" class="nav-link" data-i18n="nav_services">Services</a>
+        <a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a>
+        <a href="#education" class="nav-link" data-i18n="nav_education">Education</a>
+        <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+
+      <div class="nav-controls">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Toggle color theme" title="Toggle theme">
+          <span id="theme-label">Light</span>
+        </button>
+        <button type="button" id="lang-toggle" class="icon-btn" aria-label="Switch language" title="Switch language">
+          <span id="lang-label">AR</span>
+        </button>
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <span data-i18n="nav_menu">Menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer is-closed" hidden>
+      <nav aria-label="Mobile Navigation">
+        <a href="#home" class="nav-link mobile-link" data-i18n="nav_home">Home</a>
+        <a href="#about" class="nav-link mobile-link" data-i18n="nav_about">About</a>
+        <a href="#skills" class="nav-link mobile-link" data-i18n="nav_skills">Skills</a>
+        <a href="#services" class="nav-link mobile-link" data-i18n="nav_services">Services</a>
+        <a href="#projects" class="nav-link mobile-link" data-i18n="nav_projects">Projects</a>
+        <a href="#education" class="nav-link mobile-link" data-i18n="nav_education">Education</a>
+        <a href="#contact" class="nav-link mobile-link" data-i18n="nav_contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="ambient-layer" aria-hidden="true">
+        <div class="ambient-orb ambient-orb--emerald"></div>
+        <div class="ambient-orb ambient-orb--cyan"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="status-pill hero-enter hero-enter--1">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="hero_badge">Full-Stack Engineering &amp; Clean Architecture</span>
+        </div>
+
+        <h1 class="hero-name hero-enter hero-enter--2" data-i18n="hero_name">Khaled Mohamed Hob-allah</h1>
+        <div class="hero-role-row hero-enter hero-enter--2">
+          <p class="hero-role" data-i18n="hero_title">Full-Stack Web Developer</p>
+          <span class="role-ticker" aria-live="polite">
+            <span class="skill-dot" aria-hidden="true"></span>
+            <span id="role-ticker-text" class="role-ticker-text">ASP.NET Core APIs</span>
+          </span>
+        </div>
+
+        <p class="hero-intro hero-enter hero-enter--3" data-i18n="hero_intro">
+          Building modern web applications with a focus on clean architecture, maintainable code, and practical solutions. I focus on backend development using C# and ASP.NET Core, alongside modern frontend technologies to build complete web applications.
+        </p>
+
+        <div class="hero-actions hero-enter hero-enter--4">
+          <a href="#contact" class="btn-primary">
+            <span data-i18n="cta_contact">Contact Me</span>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+          <a href="#projects" class="btn-secondary">
+            <span data-i18n="cta_projects">View Projects</span>
+          </a>
+          <a href="https://github.com/KMHob-allah" target="_blank" rel="noopener noreferrer" class="btn-secondary">GitHub</a>
+          <a href="https://linkedin.com/in/khaled-mohamed-hob-allah" target="_blank" rel="noopener noreferrer" class="btn-secondary">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="about_eyebrow">About Me</div>
+          <h2 class="section-title" data-i18n="about_title">Engineering with clarity and structure</h2>
+        </div>
+
+          <aside class="about-visual reveal" style="--delay: 140ms;" aria-label="Technical Focus Summary">
+            <div class="geo-frame" aria-hidden="true">
+              <span class="geo-frame-label" data-i18n="geo_frame_label">LAYERED · SOLID · SQL</span>
+              <div class="geo-frame-spinner"><span></span></div>
+            </div>
+
+            <div class="card spec-panel">
+              <div class="spec-row">
+                <span class="spec-key" data-i18n="spec_core">CORE STACK</span>
+                <span class="spec-val" dir="ltr">C# · ASP.NET Core · SQL Server</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key" data-i18n="spec_frontend">FRONTEND</span>
+                <span class="spec-val" dir="ltr">React · TypeScript · Tailwind</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key" data-i18n="spec_arch">ARCHITECTURE</span>
+                <span class="spec-val" data-i18n="spec_arch_val">Layered &amp; SOLID</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-key" data-i18n="spec_desktop">DESKTOP</span>
+                <span class="spec-val" dir="ltr">Windows Forms · ADO.NET</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section id="skills" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="skills_eyebrow">Technical Skills</div>
+          <h2 class="section-title" data-i18n="skills_title">Technologies &amp; engineering practices</h2>
+          <p class="section-lead" data-i18n="skills_lead">Organized by domain across backend systems, relational databases, modern web interfaces, and desktop applications.</p>
+        </div>
+
+        <div class="skills-grid">
+          <article class="card skill-card reveal" style="--delay: 0ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_lang">Programming Languages</span></h3>
+            <div class="tag-list">
+              <span class="tag">C#</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">T-SQL</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" style="--delay: 60ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_back">Backend Development</span></h3>
+            <div class="tag-list">
+              <span class="tag">.NET</span>
+              <span class="tag">ASP.NET Core</span>
+              <span class="tag">ADO.NET</span>
+              <span class="tag">Entity Framework Core</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" style="--delay: 120ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_front">Frontend Development</span></h3>
+            <div class="tag-list">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">React</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Windows Forms</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" style="--delay: 180ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_db">Databases</span></h3>
+            <div class="tag-list">
+              <span class="tag">Microsoft SQL Server</span>
+              <span class="tag">Database Design</span>
+              <span class="tag">Relational Database Concepts</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" style="--delay: 240ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_se">Software Engineering</span></h3>
+            <div class="tag-list">
+              <span class="tag">Object-Oriented Programming (OOP)</span>
+              <span class="tag">SOLID Principles</span>
+              <span class="tag">Layered Architecture</span>
+              <span class="tag">Clean Code</span>
+              <span class="tag">Data Integrity and Validation</span>
+            </div>
+          </article>
+
+          <article class="card skill-card reveal" style="--delay: 300ms;">
+            <h3 class="skill-title"><span class="skill-dot" aria-hidden="true"></span><span data-i18n="sk_tools">Development Tools</span></h3>
+            <div class="tag-list">
+              <span class="tag">Visual Studio</span>
+              <span class="tag">Visual Studio Code</span>
+              <span class="tag">SQL Server Management Studio</span>
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="services_eyebrow">Services</div>
+          <h2 class="section-title" data-i18n="services_title">What I build</h2>
+        </div>
+
+        <div class="services-grid">
+          <article class="card service-card tilt-card reveal" style="--delay: 0ms;">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="14" rx="2" />
+                <path d="M8 20h8M12 18v2" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="srv_web_title">Full-Stack Web Applications</h3>
+            <p class="service-desc" data-i18n="srv_web_desc">Designing and developing complete web applications, integrating responsive user interfaces, backend services, and relational databases to deliver functional and maintainable solutions.</p>
+          </article>
+
+          <article class="card service-card tilt-card reveal" style="--delay: 90ms;">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16v12H4z" />
+                <path d="M9 10h6M9 14h4" />
+              </svg>
+            </div>
+            <h3 class="service-title" data-i18n="srv_desk_title">Full-Stack Desktop Applications</h3>
+            <p class="service-desc" data-i18n="srv_desk_desc">Building complete desktop applications with user-friendly interfaces, structured business logic, and reliable database integration to support real-world business operations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section id="projects" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="projects_eyebrow">Featured Projects</div>
+          <h2 class="section-title" data-i18n="projects_title">Selected work</h2>
+        </div>
+
+        <article class="card project-card tilt-card reveal">
+          <div class="project-layout">
+            <div>
+              <div class="project-meta">
+                <span class="badge" data-i18n="proj_cat">Full-Stack Desktop Application</span>
+              </div>
+              <h3 class="project-title" data-i18n="proj_name">Gym Management System</h3>
+              <p class="project-desc" data-i18n="proj_desc">A desktop application designed to manage gym operations, including member registration, membership management, payments, and attendance tracking. Built using a three-layer architecture (UI, BLL, DAL), with role-based access control and business rules to maintain data integrity and ensure reliable operations.</p>
+
+              <ul class="feature-list">
+                <li data-i18n="proj_f1">Member and Membership Management.</li>
+                <li data-i18n="proj_f2">Payment Management.</li>
+                <li data-i18n="proj_f3">Attendance Tracking.</li>
+                <li data-i18n="proj_f4">Role-Based Access Control (Admin and Receptionist).</li>
+                <li data-i18n="proj_f5">Business Rules and Data Integrity.</li>
+              </ul>
+
+              <div class="tag-list" style="margin-bottom: 24px;">
+                <span class="tag">C#</span>
+                <span class="tag">Windows Forms</span>
+                <span class="tag">.NET Framework 4.8</span>
+                <span class="tag">ADO.NET</span>
+                <span class="tag">SQL Server</span>
+              </div>
+
+              <a href="https://github.com/KMHob-allah/GymManagementSystem" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span data-i18n="proj_cta">View GitHub Repository</span>
+                <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+              </a>
+            </div>
+
+            <div class="mockup" aria-label="Gym Management System Architecture Preview">
+              <div class="mockup-bar">
+                <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="mockup-tabs" role="tablist" aria-label="Project Preview Tabs">
+                  <button type="button" class="mockup-tab" role="tab" id="tab-overview" aria-selected="true" aria-controls="pane-overview" data-i18n="tab_overview">Overview</button>
+                  <button type="button" class="mockup-tab" role="tab" id="tab-arch" aria-selected="false" aria-controls="pane-arch" data-i18n="tab_arch">Architecture</button>
+                  <button type="button" class="mockup-tab" role="tab" id="tab-rules" aria-selected="false" aria-controls="pane-rules" data-i18n="tab_rules">Schema</button>
+                </div>
+              </div>
+              <div class="mockup-body">
+                <div class="mockup-pane" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+                  <div class="mockup-layers">
+                    <div class="layer-box"><strong>UI</strong><span>WinForms</span></div>
+                    <div class="layer-box"><strong>BLL</strong><span>Rules</span></div>
+                    <div class="layer-box"><strong>DAL</strong><span>ADO.NET</span></div>
+                  </div>
+                  <div class="mockup-panel">
+                    <div class="mockup-row">
+                      <span data-i18n="mock_m">Members &amp; Plans</span>
+                      <span class="role-pill">SQL Server</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="mock_p">Payments &amp; Ledger</span>
+                      <span class="role-pill">Validated</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="mock_a">Attendance Log</span>
+                      <span class="role-pill">Admin / Desk</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mockup-pane" id="pane-arch" role="tabpanel" aria-labelledby="tab-arch" hidden>
+                  <div class="mockup-panel">
+                    <div class="mockup-row">
+                      <span data-i18n="arch_ui">Presentation Layer (WinForms)</span>
+                      <span class="role-pill">UI</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="arch_bll">Business Logic &amp; RBAC</span>
+                      <span class="role-pill">BLL</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="arch_dal">Parameterized Queries</span>
+                      <span class="role-pill">DAL</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mockup-pane" id="pane-rules" role="tabpanel" aria-labelledby="tab-rules" hidden>
+                  <div class="mockup-panel">
+                    <div class="mockup-row">
+                      <span data-i18n="rule_1">Relational Keys &amp; Constraints</span>
+                      <span class="role-pill">Integrity</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="rule_2">Admin &amp; Receptionist Scopes</span>
+                      <span class="role-pill">RBAC</span>
+                    </div>
+                    <div class="mockup-row">
+                      <span data-i18n="rule_3">Membership &amp; Payment Checks</span>
+                      <span class="role-pill">Business</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="edu_eyebrow">Education</div>
+          <h2 class="section-title" data-i18n="edu_title">Academic background</h2>
+        </div>
+
+        <article class="card edu-card reveal">
+          <div>
+            <h3 class="edu-school" data-i18n="edu_school">Kafrelsheikh University</h3>
+            <p class="edu-faculty" data-i18n="edu_faculty">Faculty of Artificial Intelligence</p>
+          </div>
+          <span class="badge" data-i18n="edu_grad">Expected Graduation: 2029</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section-block">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-eyebrow" data-i18n="contact_eyebrow">Contact</div>
+          <h2 class="section-title" data-i18n="contact_title">Direct channels</h2>
+          <p class="section-lead" data-i18n="contact_lead">Reach out directly by email, phone, WhatsApp, or social profiles.</p>
+        </div>
+
+        <div class="contact-grid">
+          <a href="mailto:km.hoballah@gmail.com" class="card contact-card reveal" style="--delay: 0ms;">
+            <div>
+              <div class="contact-label" data-i18n="c_email">Email</div>
+              <div class="contact-value" dir="ltr">km.hoballah@gmail.com</div>
+            </div>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+
+          <a href="tel:+201070410173" class="card contact-card reveal" style="--delay: 60ms;">
+            <div>
+              <div class="contact-label" data-i18n="c_phone">Phone</div>
+              <div class="contact-value" dir="ltr">+20 107 041 0173</div>
+            </div>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+
+          <a href="https://wa.me/201070410173" target="_blank" rel="noopener noreferrer" class="card contact-card reveal" style="--delay: 120ms;">
+            <div>
+              <div class="contact-label" data-i18n="c_wa">WhatsApp</div>
+              <div class="contact-value" dir="ltr">+20 107 041 0173</div>
+            </div>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+
+          <a href="https://linkedin.com/in/khaled-mohamed-hob-allah" target="_blank" rel="noopener noreferrer" class="card contact-card reveal" style="--delay: 180ms;">
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <div class="contact-value" dir="ltr">khaled-mohamed-hob-allah</div>
+            </div>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+
+          <a href="https://github.com/KMHob-allah" target="_blank" rel="noopener noreferrer" class="card contact-card reveal" style="--delay: 240ms;">
+            <div>
+              <div class="contact-label">GitHub</div>
+              <div class="contact-value" dir="ltr">KMHob-allah</div>
+            </div>
+            <span class="arrow-slide arrow-dir" aria-hidden="true">-&gt;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong data-i18n="brand_name">Khaled Mohamed Hob-allah</strong> · <span data-i18n="hero_title">Full-Stack Web Developer</span> · &copy; <span id="copyright-year"></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/KMHob-allah" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/khaled-mohamed-hob-allah" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:km.hoballah@gmail.com" data-i18n="c_email">Email</a>
+        <a href="#home" data-i18n="back_to_top">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+<script src="js/translations.js" defer></script>
+<script src="js/theme.js" defer></script>
+<script src="js/language.js" defer></script>
+<script src="js/navigation.js" defer></script>
+<script src="js/animations.js" defer></script>
+<script src="js/interactions.js" defer></script>
+<script src="js/main.js" defer></script>
+
+</body>
+</html>

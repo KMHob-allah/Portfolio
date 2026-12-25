@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Layout Containers
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+.section-block {
+  position: relative;
+  padding-block: 84px;
+  border-top: 1px solid var(--border);
+}
+
+/* Section Headings */
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+html[dir="rtl"] .section-eyebrow {
+  letter-spacing: 0;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.section-lead {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  max-width: 60ch;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
