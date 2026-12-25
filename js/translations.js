@@ -22,6 +22,9 @@ window.Portfolio.translations = {
     hero_intro:
       "Building modern web applications with a focus on clean architecture, maintainable code, and practical solutions. I focus on backend development using C# and ASP.NET Core, alongside modern frontend technologies to build complete web applications.",
     cta_contact: "Contact Me",
+    cta_cv: "View CV",
+    cv_title: "My Curriculum Vitae",
+    cv_download: "Download CV",
     cta_projects: "View Projects",
     roles: [
       "ASP.NET Core APIs",
@@ -47,7 +50,7 @@ window.Portfolio.translations = {
     spec_core: "CORE STACK",
     spec_frontend: "FRONTEND",
     spec_arch: "ARCHITECTURE",
-    spec_arch_val: "Layered & SOLID",
+    spec_arch_val: "Layered Architecture & SOLID",
     spec_desktop: "DESKTOP",
     skills_eyebrow: "Technical Skills",
     skills_title: "Technologies & engineering practices",
@@ -127,6 +130,9 @@ window.Portfolio.translations = {
     hero_intro:
       "أبني تطبيقات ويب حديثة مع التركيز على المعمارية النظيفة، والكود القابل للصيانة، والحلول العملية. أركز على تطوير الواجهة الخلفية باستخدام C# و ASP.NET Core إلى جانب تقنيات الواجهة الأمامية الحديثة لبناء تطبيقات ويب متكاملة.",
     cta_contact: "تواصل معي",
+    cta_cv: "عرض السيرة الذاتية",
+    cv_title: "السيرة الذاتية",
+    cv_download: "تحميل السيرة الذاتية",
     cta_projects: "عرض المشاريع",
     roles: [
       "واجهات ASP.NET Core",
@@ -152,7 +158,7 @@ window.Portfolio.translations = {
     spec_core: "التقنيات الأساسية",
     spec_frontend: "الواجهة الأمامية",
     spec_arch: "المعمارية",
-    spec_arch_val: "طبقية ومبادئ SOLID",
+    spec_arch_val: "Layered Architecture · SOLID",
     spec_desktop: "سطح المكتب",
     skills_eyebrow: "المهارات التقنية",
     skills_title: "التقنيات وممارسات الهندسة",

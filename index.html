@@ -233,6 +233,15 @@
                 >-&gt;</span
               >
             </a>
+            <button
+              type="button"
+              id="cv-open"
+              class="btn-secondary"
+              aria-haspopup="dialog"
+              aria-controls="cv-modal"
+            >
+              <span data-i18n="cta_cv">View CV</span>
+            </button>
             <a href="#projects" class="btn-secondary">
               <span data-i18n="cta_projects">View Projects</span>
             </a>
@@ -250,6 +259,54 @@
               class="btn-secondary"
               >LinkedIn</a
             >
+          </div>
+        </div>
+        <!-- CV Modal -->
+        <div
+          id="cv-modal"
+          class="cv-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cv-modal-title"
+          hidden
+        >
+          <div class="cv-modal-backdrop" data-cv-close></div>
+
+          <div class="cv-modal-content">
+            <div class="cv-modal-header">
+              <h2 id="cv-modal-title" data-i18n="cv_title">
+                My Curriculum Vitae
+              </h2>
+
+              <button
+                type="button"
+                class="icon-btn"
+                id="cv-close"
+                data-cv-close
+                aria-label="Close CV preview"
+              >
+                &times;
+              </button>
+            </div>
+
+            <div class="cv-modal-body">
+              <iframe
+                src="assets/files/Khaled-Mohamed-CV.pdf"
+                title="CV PDF Preview"
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <div class="cv-modal-footer">
+              <a
+                href="assets/files/Khaled-Mohamed-CV.pdf"
+                class="btn-primary"
+                download="Khaled-Mohamed-CV.pdf"
+                data-i18n="cv_download"
+              >
+                Download CV
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -288,31 +345,32 @@
               <div class="card spec-panel">
                 <div class="spec-row">
                   <span class="spec-key" data-i18n="spec_core">CORE STACK</span>
-                  <span class="spec-val" dir="ltr"
-                    >C# · ASP.NET Core · SQL Server</span
-                  >
+                  <span class="spec-val" dir="ltr">
+                    C# · ASP.NET Core · SQL Server · EF Core
+                  </span>
                 </div>
+
                 <div class="spec-row">
                   <span class="spec-key" data-i18n="spec_frontend"
                     >FRONTEND</span
                   >
-                  <span class="spec-val" dir="ltr"
-                    >React · TypeScript · Tailwind</span
-                  >
+                  <span class="spec-val" dir="ltr">
+                    React · JS · TypeScript · Tailwind CSS
+                  </span>
                 </div>
+
                 <div class="spec-row">
                   <span class="spec-key" data-i18n="spec_arch"
                     >ARCHITECTURE</span
                   >
-                  <span class="spec-val" data-i18n="spec_arch_val"
-                    >Layered &amp; SOLID</span
-                  >
+                  <span class="spec-val" data-i18n="spec_arch_val">
+                    Layered Architecture · SOLID
+                  </span>
                 </div>
+
                 <div class="spec-row">
                   <span class="spec-key" data-i18n="spec_desktop">DESKTOP</span>
-                  <span class="spec-val" dir="ltr"
-                    >Windows Forms · ADO.NET</span
-                  >
+                  <span class="spec-val" dir="ltr">Windows Forms</span>
                 </div>
               </div>
             </aside>
@@ -840,21 +898,23 @@
           <span data-i18n="hero_title">Full-Stack Web Developer</span> · &copy;
           <span id="copyright-year"></span>
         </div>
-        <div class="footer-links">
-          <a
-            href="https://github.com/KMHob-allah"
-            target="_blank"
-            rel="noopener noreferrer"
-            >GitHub</a
-          >
-          <a
-            href="https://linkedin.com/in/khaled-mohamed-hob-allah"
-            target="_blank"
-            rel="noopener noreferrer"
-            >LinkedIn</a
-          >
-          <a href="mailto:km.hoballah@gmail.com" data-i18n="c_email">Email</a>
-          <a href="#home" data-i18n="back_to_top">Back to Top</a>
+
+        <div class="footer-bottom">
+          <div class="footer-links">
+            <a
+              href="https://github.com/KMHob-allah"
+              target="_blank"
+              rel="noopener noreferrer"
+              >GitHub</a
+            >
+            <a
+              href="https://linkedin.com/in/khaled-mohamed-hob-allah"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
+            <a href="mailto:km.hoballah@gmail.com" data-i18n="c_email">Email</a>
+          </div>
         </div>
       </div>
     </footer>

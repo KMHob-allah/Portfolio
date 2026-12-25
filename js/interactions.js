@@ -22,7 +22,48 @@
     });
   }
 
+  function initCVModal() {
+    const modal = document.getElementById("cv-modal");
+    const openButton = document.getElementById("cv-open");
+    const closeButton = document.getElementById("cv-close");
+
+    if (!modal || !openButton || !closeButton) return;
+
+    let previousFocus = null;
+
+    function openModal() {
+      previousFocus = document.activeElement;
+
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+
+      closeButton.focus();
+    }
+
+    function closeModal() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+
+      if (previousFocus) {
+        previousFocus.focus();
+      }
+    }
+
+    openButton.addEventListener("click", openModal);
+
+    modal.querySelectorAll("[data-cv-close]").forEach((element) => {
+      element.addEventListener("click", closeModal);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !modal.hidden) {
+        closeModal();
+      }
+    });
+  }
+
   Portfolio.initInteractions = function () {
     initMockupTabs();
+    initCVModal();
   };
 })(window.Portfolio);
