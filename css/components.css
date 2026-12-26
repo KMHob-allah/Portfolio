@@ -584,16 +584,22 @@ html[dir="rtl"] .nav-shell {
 
 @media (max-width: 600px) {
   .cv-modal {
-    padding: 0.5rem;
+    padding: 1rem;
   }
 
   .cv-modal-content {
-    height: 95vh;
+    width: 100%;
+    height: 70dvh;
+    max-height: 550px;
     border-radius: 12px;
   }
 
   .cv-modal-header,
   .cv-modal-footer {
-    padding: 0.75rem 1rem;
+    padding: 0.75rem;
+  }
+
+  .cv-modal-header h2 {
+    font-size: 0.95rem;
   }
 }
