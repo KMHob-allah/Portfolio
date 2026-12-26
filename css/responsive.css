@@ -124,3 +124,49 @@
     display: none;
   }
 }
+
+/* Compact Mobile Navigation */
+@media (max-width: 480px) {
+  .site-header {
+    padding-inline: 10px;
+  }
+
+  .nav-shell {
+    gap: 8px;
+    padding: 7px 9px;
+  }
+
+  .brand-link {
+    flex: 1;
+    min-width: 0;
+    gap: 7px;
+    font-size: 0.78rem;
+    overflow: hidden;
+  }
+
+  .brand-link span:last-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    flex-shrink: 0;
+  }
+
+  .nav-controls {
+    flex-shrink: 0;
+    gap: 4px;
+  }
+
+  .nav-controls .icon-btn {
+    height: 32px;
+    padding-inline: 8px;
+  }
+
+  .nav-controls .menu-toggle {
+    width: 32px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+}
