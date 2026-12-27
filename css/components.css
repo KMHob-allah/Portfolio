@@ -594,3 +594,38 @@ html[dir='rtl'] .nav-shell {
 [data-theme='light'] .theme-icon-moon {
   display: block;
 }
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  inset-inline-end: 24px;
+  bottom: 24px;
+  z-index: 999;
+
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--surface);
+  color: var(--accent-bright);
+
+  box-shadow: var(--shadow-card);
+
+  transition:
+    opacity 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out),
+    background-color 0.25s var(--ease-out);
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-hover);
+}
+
+.back-to-top[hidden] {
+  display: none;
+}
