@@ -16,42 +16,37 @@
   }
 
   function applyTheme(theme) {
-    const next = theme === "light" ? "light" : "dark";
+    const next = theme === 'light' ? 'light' : 'dark';
 
-    htmlEl.setAttribute("data-theme", next);
+    htmlEl.setAttribute('data-theme', next);
     writeStorage(Portfolio.STORAGE_THEME, next);
 
-    const lang = htmlEl.getAttribute("lang") === "ar" ? "ar" : "en";
-    const themeIcon = document.getElementById("theme-icon");
-    const themeBtn = document.getElementById("theme-toggle");
-
-    if (themeIcon) {
-      themeIcon.textContent = next === "dark" ? "☀" : "☾";
-    }
+    const lang = htmlEl.getAttribute('lang') === 'ar' ? 'ar' : 'en';
+    const themeBtn = document.getElementById('theme-toggle');
 
     if (themeBtn) {
       const label =
-        next === "dark"
+        next === 'dark'
           ? Portfolio.translations[lang].theme_to_light
           : Portfolio.translations[lang].theme_to_dark;
 
-      themeBtn.setAttribute("aria-label", label);
-      themeBtn.setAttribute("title", label);
+      themeBtn.setAttribute('aria-label', label);
+      themeBtn.setAttribute('title', label);
     }
   }
 
   function initTheme() {
-    const savedTheme = readStorage(Portfolio.STORAGE_THEME) || "dark";
+    const savedTheme = readStorage(Portfolio.STORAGE_THEME) || 'dark';
 
     applyTheme(savedTheme);
 
-    const themeBtn = document.getElementById("theme-toggle");
+    const themeBtn = document.getElementById('theme-toggle');
 
     if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const current = htmlEl.getAttribute("data-theme") || "dark";
+      themeBtn.addEventListener('click', () => {
+        const current = htmlEl.getAttribute('data-theme') || 'dark';
 
-        applyTheme(current === "dark" ? "light" : "dark");
+        applyTheme(current === 'dark' ? 'light' : 'dark');
       });
     }
   }
