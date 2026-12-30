@@ -61,14 +61,30 @@
 
   function initBackToTop() {
     const button = document.getElementById('back-to-top');
+    const footer = document.querySelector('.site-footer');
 
-    if (!button) return;
+    if (!button || !footer) return;
 
-    function updateVisibility() {
+    function updatePosition() {
       button.hidden = window.scrollY <= window.innerHeight * 0.25;
+
+      if (button.hidden) return;
+
+      const footerTop = footer.getBoundingClientRect().top;
+      const gap = 16;
+      const buttonHeight = button.offsetHeight;
+
+      const defaultBottom = 24;
+      const distanceFromFooter = window.innerHeight - footerTop + gap;
+      const maxBottom = window.innerHeight - buttonHeight - gap;
+
+      const bottom = Math.min(Math.max(defaultBottom, distanceFromFooter), maxBottom);
+
+      button.style.bottom = `${bottom}px`;
     }
 
-    window.addEventListener('scroll', updateVisibility, { passive: true });
+    window.addEventListener('scroll', updatePosition, { passive: true });
+    window.addEventListener('resize', updatePosition);
 
     button.addEventListener('click', () => {
       window.scrollTo({
@@ -77,7 +93,7 @@
       });
     });
 
-    updateVisibility();
+    updatePosition();
   }
   Portfolio.initInteractions = function () {
     initMockupTabs();

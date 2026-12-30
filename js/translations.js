@@ -26,12 +26,7 @@ window.Portfolio.translations = {
     cv_title: "My Curriculum Vitae",
     cv_download: "Download CV",
     cta_projects: "View Projects",
-    roles: [
-      "ASP.NET Core APIs",
-      "React & TypeScript",
-      "SQL Server Design",
-      "3-Tier Systems",
-    ],
+    roles: ["ASP.NET Core APIs", "React & TypeScript", "SQL Server Design", "3-Tier Systems"],
     about_eyebrow: "About Me",
     about_title: "Engineering with clarity and structure",
     about_p1:
@@ -98,11 +93,9 @@ window.Portfolio.translations = {
     edu_title: "Academic background",
     edu_school: "Kafrelsheikh University",
     edu_faculty: "Faculty of Artificial Intelligence",
-    edu_grad: "Expected Graduation: 2029",
     contact_eyebrow: "Contact",
     contact_title: "Direct channels",
-    contact_lead:
-      "Reach out directly by email, phone, WhatsApp, or social profiles.",
+    contact_lead: "Reach out directly by email, phone, WhatsApp, or social profiles.",
     c_email: "Email",
     c_phone: "Phone",
     c_wa: "WhatsApp",
@@ -134,16 +127,10 @@ window.Portfolio.translations = {
     cv_title: "السيرة الذاتية",
     cv_download: "تحميل السيرة الذاتية",
     cta_projects: "عرض المشاريع",
-    roles: [
-      "واجهات ASP.NET Core",
-      "React و TypeScript",
-      "تصميم SQL Server",
-      "معمارية 3-Tier",
-    ],
+    roles: ["واجهات ASP.NET Core", "React و TypeScript", "تصميم SQL Server", "معمارية 3-Tier"],
     about_eyebrow: "نبذة عني",
     about_title: "هندسة برمجية بوضوح وانضباط",
-    about_p1:
-      "أنا مطور ويب متكامل شغوف ببناء تطبيقات ويب حديثة وقابلة للتوسع والصيانة.",
+    about_p1: "أنا مطور ويب متكامل شغوف ببناء تطبيقات ويب حديثة وقابلة للتوسع والصيانة.",
     about_p2:
       "أركز على تطوير حلول الواجهة الخلفية باستخدام C# و ASP.NET Core، مع الاستفادة من تقنيات الواجهة الأمامية لإنشاء تجارب ويب متكاملة وسهلة الاستخدام.",
     about_p3:
@@ -206,11 +193,9 @@ window.Portfolio.translations = {
     edu_title: "الخلفية الأكاديمية",
     edu_school: "جامعة كفر الشيخ",
     edu_faculty: "كلية الذكاء الاصطناعي",
-    edu_grad: "التخرج المتوقع: 2029",
     contact_eyebrow: "التواصل",
     contact_title: "قنوات التواصل المباشر",
-    contact_lead:
-      "تواصل معي مباشرة عبر البريد الإلكتروني أو الهاتف أو واتساب أو الحسابات المهنية.",
+    contact_lead: "تواصل معي مباشرة عبر البريد الإلكتروني أو الهاتف أو واتساب أو الحسابات المهنية.",
     c_email: "البريد الإلكتروني",
     c_phone: "الهاتف",
     c_wa: "واتساب",
